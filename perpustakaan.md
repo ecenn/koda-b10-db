@@ -8,7 +8,7 @@ buku {
     string      judul
     string      penulis
     string      id_kategori             FK
-    int         baris_rak               FK
+    int         id_rak_buku             FK
 }
 
 kategori {
@@ -24,34 +24,35 @@ rak_buku {
 petugas {
     int         id_petugas              PK
     string      nama_petugas
-    int         id_buku                 FK
 }
 
 peminjaman {
-    timestamp   tanggal_pinjam          PK
-    timestamp   tanggal_pengembalian
+    time        tanggal_pinjam          PK
+    time        tanggal_pengembalian
     int         id_peminjam             
+    int         id_buku                 FK
     int         id_petugas              FK
 }
 
-buku }o--|| rak_buku : "termasuk dalam"
+buku }o--|| rak_buku : "diletakan di"
 buku }o--|| kategori : "termasuk dalam"
-buku }o--|| petugas : "dipastikan oleh"
-petugas ||--|| peminjaman : "mengonfirmasi"
+buku }o--o{ peminjaman : "bisa untuk"
+petugas }|--o{ peminjaman : "mengonfirmasi"
 ```
 
 ### sintaks dbdiagram
+![perpustakaan](perpustakaan.png)
 ```
 Table buku {
   id_buku integer [primary key]
   judul string
   penulis string
   id_kategori string
-  nomor_rak_buku integer
+  id_rak_buku integer
 }
 
 Table rak_buku {
-  nomor_rak_buku integer [primary key]
+  id_rak_buku integer [primary key]
   stok_buku integer
 }
 
@@ -63,21 +64,21 @@ Table kategori {
 Table petugas {
   id_petugas integer [primary key]
   nama_petugas string
-  id_buku integer
 }
 
 Table peminjaman {
   tanggal_pinjam time [primary key]
   tanggal_pengembalian time
   id_peminjam integer
+  id_buku integer
   id_petugas integer
 }
 
 Ref: "kategori"."id_kategori" <? "buku"."id_kategori"
 
-Ref: "rak_buku"."nomor_rak_buku" <? "buku"."nomor_rak_buku"
+Ref: "rak_buku"."id_rak_buku" <? "buku"."id_rak_buku"
 
-Ref: "petugas"."id_buku" - "buku"."id_buku"
+Ref: "peminjaman"."id_buku" <? "buku"."id_buku"
 
-Ref: "petugas"."id_petugas" - "peminjaman"."id_petugas"
+Ref: "peminjaman"."id_petugas" ?<> "petugas"."id_petugas"
 ```
