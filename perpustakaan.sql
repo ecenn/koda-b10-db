@@ -16,8 +16,8 @@ CREATE TABLE bookshelves (
 );
 
 CREATE TABLE categories (
-    category_id VARCHAR,
-    category_name VARCHAR,
+    category_id VARCHAR,  -- uuid
+    category_name VARCHAR,  -- not null
     PRIMARY KEY (category_id)
 );
 
