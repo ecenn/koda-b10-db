@@ -12,7 +12,7 @@ WHERE first_name LIKE '%s';
 
 -- 3. rating antara 5 & 7 dan tahun rilis 2004 sampai 2006
 SELECT title, rating, release_date
-FROM movie
+FROM movies
 WHERE rating BETWEEN 5.0 AND 7.0
 AND extract(year FROM release_date) BETWEEN 2004 AND 2006;
 
