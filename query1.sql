@@ -3,7 +3,7 @@
 -- 1. tahun rilis lebih dari 2000
 SELECT title, release_date
 FROM movies
-WHERE release_date > 2000;
+WHERE extract(year FROM release_date) > 2000;
 
 -- 2. akhiran nama pertama 's'
 SELECT last_name, first_name
@@ -14,7 +14,7 @@ WHERE first_name LIKE '%s';
 SELECT title, rating, release_date
 FROM movie
 WHERE rating BETWEEN 5.0 AND 7.0
-AND release_date BETWEEN 2004 AND 2006;
+AND extract(year FROM release_date) BETWEEN 2004 AND 2006;
 
 -- 4. rating 6
 SELECT title, rating
