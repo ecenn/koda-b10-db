@@ -1,7 +1,41 @@
+CREATE TABLE books (
+    book_id INT GENERATED ALWAYS AS IDENTITY,
+    title VARCHAR NOT NULL,
+    author VARCHAR NOT NULL,
+    category_id VARCHAR NOT NULL,
+    bookshelf_id INT NOT NULL,
+    PRIMARY KEY (book_id),
+    FOREIGN KEY (category_id) REFERENCES categories(category_id),
+    FOREIGN KEY (bookshelf_id) REFERENCES bookshelves(bookshelf_id)
+);
+
+CREATE TABLE bookshelves (
+    bookshelf_id INT NOT NULL,
+    book_stock INT,
+    PRIMARY KEY (bookshelf_id)
+);
+
 CREATE TABLE categories (
     category_id VARCHAR,
     category_name VARCHAR,
     PRIMARY KEY (category_id)
+);
+
+CREATE TABLE librarians (
+    librarian_id INT,
+    librarian_name VARCHAR,
+    PRIMARY KEY (librarian_id)
+);
+
+CREATE TABLE borrowing_system (
+    borrow_date DATE,
+    return_date DATE,
+    borrower_id INT NOT NULL,
+    book_id INT,
+    librarian_id INT,
+    PRIMARY KEY (borrow_date),
+    FOREIGN KEY (book_id) REFERENCES books(book_id),
+    FOREIGN KEY (librarian_id) REFERENCES librarians(librarian_id)
 );
 
 INSERT INTO categories (category_id, category_name)
@@ -17,14 +51,6 @@ VALUES
     ('CAT009', 'Mystery'),
     ('CAT010', 'Romance');
 
-
-
-CREATE TABLE bookshelves (
-    bookshelf_id INT NOT NULL,
-    book_stock INT,
-    PRIMARY KEY (bookshelf_id)
-);
-
 INSERT INTO bookshelves (bookshelf_id, book_stock)
 VALUES
     (1, 120),
@@ -37,14 +63,6 @@ VALUES
     (8, 129),
     (9, 112),
     (10, 108);
-
-
-
-CREATE TABLE librarians (
-    librarian_id INT,
-    librarian_name VARCHAR,
-    PRIMARY KEY (librarian_id)
-);
 
 INSERT INTO librarians (librarian_id, librarian_name)
 VALUES
@@ -59,19 +77,6 @@ VALUES
     (29, 'Hasbi'),
     (30, 'Raka');
 
-
-
-CREATE TABLE books (
-    book_id INT GENERATED ALWAYS AS IDENTITY,
-    title VARCHAR NOT NULL,
-    author VARCHAR NOT NULL,
-    category_id VARCHAR NOT NULL,
-    bookshelf_id INT NOT NULL,
-    PRIMARY KEY (book_id),
-    FOREIGN KEY (category_id) REFERENCES categories(category_id),
-    FOREIGN KEY (bookshelf_id) REFERENCES bookshelves(bookshelf_id)
-);
-
 INSERT INTO books (title, author, category_id, bookshelf_id)
 VALUES
     ('Atomic Habits', 'James Clear', 'CAT001', 1),
@@ -84,19 +89,6 @@ VALUES
     ('The Subtle Art of Not Giving a F*ck', 'Mark Manson', 'CAT001', 1),
     ('1984', 'George Orwell', 'CAT008', 5),
     ('To Kill a Mockingbird', 'Harper Lee', 'CAT006', 5);
-
-
-
-CREATE TABLE borrowing_system (
-    borrow_date DATE,
-    return_date DATE,
-    borrower_id INT NOT NULL,
-    book_id INT,
-    librarian_id INT,
-    PRIMARY KEY (borrow_date),
-    FOREIGN KEY (book_id) REFERENCES books(book_id),
-    FOREIGN KEY (librarian_id) REFERENCES librarians(librarian_id)
-);
 
 INSERT INTO borrowing_system (borrow_date, return_date, borrower_id, book_id, librarian_id)
 VALUES
