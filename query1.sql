@@ -8,7 +8,7 @@ WHERE extract(year FROM release_date) > 2000;
 -- 2. akhiran nama pertama 's'
 SELECT last_name, first_name
 FROM actors
-WHERE first_name LIKE '%s';
+WHERE lower(first_name) LIKE '%s';
 
 -- 3. rating antara 5 & 7 dan tahun rilis 2004 sampai 2006
 SELECT title, rating, release_date
