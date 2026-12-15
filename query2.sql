@@ -3,8 +3,8 @@
 -- 1. join directors & genres ke table movies, limit 50
 SELECT *
 FROM movies m
-LEFT JOIN directors d ON m.director_id = d.id
-LEFT JOIN genres g ON m.genre_id = g.id
+JOIN directors d ON m.director_id = d.id
+JOIN genres g ON m.genre_id = g.id
 LIMIT 50;
 
 -- 2. join movies & roles berdasarkan actors
