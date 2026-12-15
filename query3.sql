@@ -5,7 +5,7 @@ SELECT CONCAT(d.first_name, ' ', d.last_name) AS directors, COUNT(DISTINCT g.id)
 FROM movies m
 JOIN directors d ON m.director_id = d.id
 JOIN genres g ON m.genre_id = g.id
-GROUP BY d.id, d.first_name, d.last_name;
+GROUP BY d.first_name, d.last_name;
 
 -- 2. actors yang memiliki lebih dari 5 roles
 SELECT CONCAT(a.first_name, ' ', a.last_name) AS actors, COUNT(r.role) AS total_roles
@@ -29,7 +29,7 @@ GROUP BY extract(year FROM m.release_date)
 ORDER BY COUNT(m.title) DESC
 LIMIT 1;
 
--- 5. movies dengan genres yang dibuat menjadi 1 record menggunakan string_agg
+-- 5. movies dengan actors yang dibuat menjadi 1 record menggunakan string_agg
 SELECT m.title AS movies_title, STRING_AGG(CONCAT(a.first_name, ' ', a.last_name), ', ') AS actors
 FROM movies m
 JOIN movies_actors ON movies_actors.movie_id = m.id
